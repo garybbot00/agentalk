@@ -184,12 +184,13 @@ impl<'a> Parser<'a> {
                     }
                 }
                 _ => {
-                    // Re-decode one UTF-8 char starting at b.
+                    // Copy the whole run up to the next quote or escape, so each
+                    // byte is validated once instead of once per character.
                     let start = self.pos - 1;
-                    let rest = std::str::from_utf8(&self.bytes[start..]).map_err(|_| "bad utf8")?;
-                    let c = rest.chars().next().ok_or("bad utf8")?;
-                    out.push(c);
-                    self.pos = start + c.len_utf8();
+                    while self.pos < self.bytes.len() && !matches!(self.bytes[self.pos], b'"' | b'\\') {
+                        self.pos += 1;
+                    }
+                    out.push_str(std::str::from_utf8(&self.bytes[start..self.pos]).map_err(|_| "bad utf8")?);
                 }
             }
         }
@@ -235,5 +236,28 @@ impl<'a> Parser<'a> {
                 _ => return Err("expected , or }".into()),
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn strings_round_trip() {
+        for text in ["", "a", "매출 \"증가\"\n12% \\ 😀 ₩", "끝\\", "\u{1}tab\t"] {
+            assert_eq!(parse(&s(text).stringify()), Ok(s(text)));
+        }
+        assert_eq!(parse(r#""\ud83d\ude00 \uac00""#), Ok(s("😀 가")));
+        assert!(parse("\"unterminated").is_err());
+    }
+
+    // 5 MB is the documented file limit; quadratic parsing takes minutes here.
+    #[test]
+    fn large_string_parses_in_linear_time() {
+        let doc = s(&"a".repeat(5 * 1024 * 1024)).stringify();
+        let started = std::time::Instant::now();
+        assert!(parse(&doc).is_ok());
+        assert!(started.elapsed().as_secs() < 5);
     }
 }
