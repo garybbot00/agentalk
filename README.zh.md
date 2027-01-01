@@ -45,7 +45,7 @@ claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
 |---|---|---|---|
 | ![成员列表](screenshots/zh/01-employee-list.png) | ![聊天列表](screenshots/zh/02-chat-list.png) | ![聊天室](screenshots/zh/03-chat-room.png) | ![个人资料](screenshots/zh/04-profile.png) |
 
-> 截图为虚构成员和示例对话。
+> 截图为虚构界面和示例对话。产品名称归各自所有者所有，与 agentalk 无关联。
 
 ## 为什么用 agentalk？
 
