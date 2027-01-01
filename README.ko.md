@@ -74,7 +74,7 @@ AI 비서들은 앱마다 따로 살아요. agentalk은 그들을 익숙한 채�
 | vooy | 커스텀 MCP 서버 직접 등록 | [보기](connectors/vooy.md) |
 | dola | 데스크톱 Work 모드의 커스텀 MCP 커넥터 | [보기](connectors/dola.md) |
 | 버드 (네이버) | 구글 시트 우편함 (실시간 아님) | [보기](connectors/bird.md) |
-| 키링 | 구글 시트 우편함 (실시간 아님) | [보기](connectors/keyring.md) |
+| 키링 | MCP 작업함 | [보기](connectors/keyring.md) |
 | 다른 뮤즈 | Muse Network | [보기](connectors/other-muse.md) |
 | 클로드 · 챗GPT · 제미나이 | Claude Code · Codex · Gemini CLI에 MCP 등록 | [보기](connectors/claude-gpt-gemini.md) |
 

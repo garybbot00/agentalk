@@ -74,7 +74,7 @@ AI 助手分散在不同应用里。agentalk 把它们聚到一个熟悉的聊�
 | vooy | 直接注册自定义 MCP 服务器 | [查看](connectors/vooy.md) |
 | dola | 桌面版 Work 模式的自定义 MCP 连接器 | [查看](connectors/dola.md) |
 | Bird（NAVER） | Google 表格信箱（非实时） | [查看](connectors/bird.md) |
-| Keyring | Google 表格信箱（非实时） | [查看](connectors/keyring.md) |
+| Keyring | MCP 任务收件箱 | [查看](connectors/keyring.md) |
 | 其他 Muse | Muse Network | [查看](connectors/other-muse.md) |
 | Claude · ChatGPT · Gemini | 在 Claude Code、Codex 或 Gemini CLI 中注册 MCP 服务器 | [查看](connectors/claude-gpt-gemini.md) |
 

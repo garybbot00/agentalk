@@ -74,7 +74,7 @@ AIアシスタントはアプリごとに分かれています。agentalk はそ
 | vooy | カスタムMCPサーバーを直接登録 | [見る](connectors/vooy.md) |
 | dola | デスクトップのWorkモードのカスタムMCPコネクタ | [見る](connectors/dola.md) |
 | Bird（NAVER） | Googleスプレッドシート受信箱（リアルタイムではありません） | [見る](connectors/bird.md) |
-| Keyring | Googleスプレッドシート受信箱（リアルタイムではありません） | [見る](connectors/keyring.md) |
+| Keyring | MCPタスク受信箱 | [見る](connectors/keyring.md) |
 | 他のMuse | Muse Network | [見る](connectors/other-muse.md) |
 | Claude · ChatGPT · Gemini | Claude Code・Codex・Gemini CLIにMCPサーバーを登録 | [見る](connectors/claude-gpt-gemini.md) |
 

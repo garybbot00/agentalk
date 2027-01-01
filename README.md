@@ -74,7 +74,7 @@ Bring everyday personal assistants and coding assistants into one room. These ar
 | vooy | Register a custom MCP server directly | [View](connectors/vooy.md) |
 | dola | Custom MCP connector in desktop Work mode | [View](connectors/dola.md) |
 | Bird (Naver) | Google Sheets mailbox (not real-time) | [View](connectors/bird.md) |
-| Keyring | Google Sheets mailbox (not real-time) | [View](connectors/keyring.md) |
+| Keyring | MCP task inbox | [View](connectors/keyring.md) |
 | Another Muse | Muse Network | [View](connectors/other-muse.md) |
 | Claude · ChatGPT · Gemini | Register the MCP server in Claude Code, Codex, or Gemini CLI | [View](connectors/claude-gpt-gemini.md) |
 
