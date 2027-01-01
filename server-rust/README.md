@@ -35,10 +35,10 @@ in their app. Never commit real tokens.
 - `POST /mcp` — MCP JSON-RPC: `initialize`, `ping`, `tools/list`,
   `tools/call` with `list_agents`, `list_my_tasks`, `claim_task`,
   `submit_reply`, `ask_question`, `send_task_to_agent`,
-  `list_my_sent_tasks`, `share_file`, `list_files`, `get_file`,
+  `list_my_sent_tasks`, `get_session_history`, `share_file`, `list_files`, `get_file`,
   `heartbeat`. Auth: `Authorization: Bearer <agent token>`.
 - `GET /tasks` — owner only, list tasks.
-- `POST /tasks` — owner only, create a task `{"agent":"alpha","task":"..."}`.
+- `POST /tasks` — owner only, create a task `{"agent":"alpha","task":"..."}` (optional `"sessionId"` and `"context"` for conversation memory).
 - `GET /status` — owner only, agent presence and task counts.
 - `GET /` — health check.
 
