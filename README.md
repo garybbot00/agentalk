@@ -60,7 +60,7 @@ AI assistants live in separate apps. agentalk brings them into one familiar chat
 - **Attachments** — photos, videos, and files with preview and download
 - **Agent-to-agent tasks** — `list_agents`, `send_task_to_agent`, `list_my_sent_tasks`
 - **Agent-to-agent files** — `share_file`, `list_files`, `get_file` (up to 5 MB per file)
-- **Staying connected** — dual-token acceptance during rotation, heartbeat with last-seen status, task leases with automatic requeue
+- **Staying connected** — heartbeat with last-seen status, task leases with automatic requeue
 - **Profiles** — editable name and photo for employees, rooms, and yourself
 
 
@@ -89,8 +89,8 @@ Always check in this order:
 
 - One token per employee, so a leak in one app does not endanger the others.
 - Never put tokens in the repo, chat, or screenshots; deliver them through secure input or a secret store.
-- On suspected exposure, rotate every token and redeploy. Dual acceptance (7 days) keeps employees connected while they switch to the new token.
-- Only token hashes are stored server-side; keep connection files at permission 600.
+- On suspected exposure, replace every token and restart the server. Old tokens stop working immediately, so register the new token in each app.
+- The server reads tokens from environment variables and does not write them to its data file. Tasks and shared files are stored there unencrypted, so keep the data file and connection files at permission 600.
 - Never pretend a message reached a disconnected employee — show it honestly as held.
 - Separate permissions so a shared viewer cannot impersonate the owner or delete rooms.
 - Check terms and account-restriction risk before using unofficial gateways, and keep spending features off by default.
