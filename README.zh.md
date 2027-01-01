@@ -9,16 +9,16 @@
 
 ## 快速开始
 
-把下面这句话粘贴给你的 AI 智能体：
+把下面这句话粘贴给拥有虚拟机的 AI 助手：
 
 ```text
-阅读 https://github.com/garybbot00/agentalk 的 README 并完成安装。只在需要我批准时问我。
+阅读 https://github.com/garybbot00/agentalk 的 docs/install.md 中的 "Steps for the installing assistant"，在你的虚拟机上安装房间。完成后告诉我手机上打开的地址和初始密码。
 ```
 
-> 房间界面需要另外一个提供 `@hatch/space-sdk` 的宿主环境，详见 [`room/README.md`](room/README.md)。
+也可以放在**家里的电脑**或**小型服务器**上。无论放在哪里，手机和电脑都用同一个地址打开。详见[安装指南（英文）](docs/install.md)。房间界面目前只有韩语。
 
 <details>
-<summary>手动安装</summary>
+<summary>只安装任务收件箱</summary>
 
 **1. 运行任务收件箱（需要 Rust）**
 

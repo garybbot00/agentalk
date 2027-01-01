@@ -9,16 +9,16 @@
 
 ## クイックスタート
 
-お使いのAIエージェントに貼り付けてください。
+仮想マシンを持つAIアシスタントに貼り付けてください。
 
 ```text
-https://github.com/garybbot00/agentalk のREADMEを読んでインストールして。私の承認が必要なことだけ聞いて。
+https://github.com/garybbot00/agentalk の docs/install.md にある "Steps for the installing assistant" を読んで、あなたの仮想マシンにルームをインストールして。終わったら、スマホで開くアドレスと最初のパスワードを教えて。
 ```
 
-> ルーム画面には、`@hatch/space-sdk` を提供する別のホストが必要です。[`room/README.md`](room/README.md) をご覧ください。
+**自宅のパソコン**や**小さなサーバー**にも置けます。どこに置いても、スマホとパソコンから同じアドレスで開けます。[インストールガイド（英語）](docs/install.md)をご覧ください。ルーム画面は今のところ韓国語のみです。
 
 <details>
-<summary>手動でインストールする</summary>
+<summary>タスク受信箱だけをインストールする</summary>
 
 **1. タスク受信箱を起動（Rustが必要）**
 

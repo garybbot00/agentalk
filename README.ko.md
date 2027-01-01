@@ -9,16 +9,16 @@
 
 ## 빠른 시작
 
-쓰고 있는 AI 에이전트에게 붙여넣으세요.
+가상머신을 가진 AI 비서에게 붙여넣으세요.
 
 ```text
-https://github.com/garybbot00/agentalk README를 읽고 설치해 줘. 내 승인이 필요한 것만 물어봐.
+https://github.com/garybbot00/agentalk 의 docs/install.ko.md에서 "설치를 맡은 비서가 할 일"을 읽고, 네 가상머신에 대화방을 설치해 줘. 끝나면 폰에서 열 주소와 첫 비밀번호를 알려 줘.
 ```
 
-> 대화방 화면은 `@hatch/space-sdk`를 제공하는 별도 호스트가 필요해요. [`room/README.md`](room/README.md)를 보세요.
+**집 컴퓨터**나 **작은 서버**에 둘 수도 있어요. 어디에 두든 폰과 컴퓨터에서 같은 주소로 열어요. [설치 안내](docs/install.ko.md)를 보세요.
 
 <details>
-<summary>직접 설치하기</summary>
+<summary>작업함만 따로 설치하기</summary>
 
 **1. 작업함 실행 (Rust 필요)**
 

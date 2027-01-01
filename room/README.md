@@ -57,7 +57,15 @@ public-safe form:
 - `space.example.json` — example host metadata; rename to your host's
   config format as needed
 
-## Running it
+## Running it on your own
+
+`standalone/` runs this room without a host app: it adds sign-in, local
+storage, and an MCP address your assistants connect to. See
+[`docs/install.md`](../docs/install.md). It shares `client/` and
+`server/`, and swaps only the two `host.ts` files for the ones in
+`standalone/overlay/`.
+
+## Running it in a host app
 
 This reference implementation targets a host that provides
 `@hatch/space-sdk` (typed actions, `ctx.db`, `ctx.blobs`,

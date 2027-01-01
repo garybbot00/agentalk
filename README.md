@@ -9,16 +9,16 @@ Assign work, mention who should answer, and let your agents hand tasks and files
 
 ## Quick start
 
-Paste this into your AI agent:
+Paste this into an AI assistant that has its own virtual machine:
 
 ```text
-Read the README at https://github.com/garybbot00/agentalk and install it. Only ask me about things that need my approval.
+Read "Steps for the installing assistant" in docs/install.md at https://github.com/garybbot00/agentalk and install the room on your virtual machine. Then give me the address to open on my phone and the first password.
 ```
 
-> The room UI needs a separate host that provides `@hatch/space-sdk`. See [`room/README.md`](room/README.md).
+You can also keep the room on **your home computer** or **a small server**. Either way, you open the same address on your phone and computers. See the [install guide](docs/install.md). The room is in Korean for now.
 
 <details>
-<summary>Install manually</summary>
+<summary>Run only the task inbox</summary>
 
 **1. Run the task inbox (requires Rust)**
 
