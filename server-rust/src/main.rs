@@ -28,6 +28,10 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 const LEASE_SECS: i64 = 30 * 60;
 const MAX_FILE_BYTES: usize = 5 * 1024 * 1024;
+const MAX_SESSION_ID_CHARS: usize = 120;
+const MAX_CONTEXT_CHARS: usize = 8000;
+const DEFAULT_HISTORY_LIMIT: usize = 10;
+const MAX_HISTORY_LIMIT: usize = 30;
 static COUNTER: AtomicU64 = AtomicU64::new(1);
 
 #[derive(Default)]
@@ -157,9 +161,20 @@ fn tools_list() -> Json {
             vec![("id", str_prop("Task id")), ("question", str_prop("Reason or question"))],
             vec!["id", "question"]),
         tool("send_task_to_agent", "Assign a task to another employee.",
-            vec![("to", str_prop("Recipient agent name")), ("task", str_prop("Task content"))],
+            vec![
+                ("to", str_prop("Recipient agent name")),
+                ("task", str_prop("Task content")),
+                ("sessionId", str_prop("Optional conversation session id for shared context")),
+                ("context", str_prop("Optional prior conversation context")),
+            ],
             vec!["to", "task"]),
         tool("list_my_sent_tasks", "Tasks I sent to other employees, with replies.", vec![], vec![]),
+        tool("get_session_history", "List recent tasks and replies in a conversation session I participate in.",
+            vec![
+                ("sessionId", str_prop("Conversation session id")),
+                ("limit", obj(vec![("type", s("number")), ("description", s("Max recent items (default 10, max 30)"))])),
+            ],
+            vec!["sessionId"]),
         tool("share_file", "Share a file (content_text or content_base64, max 5MB). Empty `to` shares with everyone.",
             vec![
                 ("filename", str_prop("File name")),
@@ -203,6 +218,34 @@ fn file_meta(f: &Json) -> Json {
     Json::Obj(pairs)
 }
 
+fn attach_session_context(record: &mut Json, source: &Json) {
+    let session_id = source.str_or("sessionId", "").trim();
+    if !session_id.is_empty() {
+        let clipped: String = session_id.chars().take(MAX_SESSION_ID_CHARS).collect();
+        set_field(record, "sessionId", Json::Str(clipped));
+    }
+    let context = source.str_or("context", "").trim();
+    if !context.is_empty() {
+        let clipped: String = context.chars().take(MAX_CONTEXT_CHARS).collect();
+        set_field(record, "context", Json::Str(clipped));
+    }
+}
+
+fn history_entry(t: &Json) -> Json {
+    obj(vec![
+        ("id", s(t.str_or("id", ""))),
+        ("sessionId", s(t.str_or("sessionId", ""))),
+        ("from", s(t.str_or("from", ""))),
+        ("agent", s(t.str_or("agent", ""))),
+        ("status", s(t.str_or("status", ""))),
+        ("task", s(t.str_or("task", ""))),
+        ("reply", s(t.str_or("reply", ""))),
+        ("result", s(t.str_or("result", ""))),
+        ("createdAt", s(t.str_or("createdAt", ""))),
+        ("updatedAt", s(t.str_or("updatedAt", ""))),
+    ])
+}
+
 fn call_tool(cfg: &Config, state: &mut State, agent: &str, name: &str, args: &Json) -> Json {
     sweep(state);
     match name {
@@ -242,7 +285,7 @@ fn call_tool(cfg: &Config, state: &mut State, agent: &str, name: &str, args: &Js
             if task_text.is_empty() {
                 return text_result("task is empty".into(), true);
             }
-            let task = obj(vec![
+            let mut task = obj(vec![
                 ("id", s(&new_id(to))),
                 ("agent", s(to)),
                 ("from", s(agent)),
@@ -254,9 +297,34 @@ fn call_tool(cfg: &Config, state: &mut State, agent: &str, name: &str, args: &Js
                 ("createdAt", s(&now_iso())),
                 ("updatedAt", s(&now_iso())),
             ]);
+            attach_session_context(&mut task, args);
             state.tasks.push(task.clone());
             save(cfg, state);
             text_result(task.stringify(), false)
+        }
+        "get_session_history" => {
+            let session_id = args.str_or("sessionId", "").trim();
+            if session_id.is_empty() {
+                return text_result("sessionId is required".into(), true);
+            }
+            let limit = match args.get("limit") {
+                Some(Json::Num(n)) if *n >= 1.0 => (*n as usize).min(MAX_HISTORY_LIMIT),
+                _ => DEFAULT_HISTORY_LIMIT,
+            };
+            let session_tasks: Vec<&Json> = state.tasks.iter()
+                .filter(|t| t.str_or("sessionId", "") == session_id)
+                .collect();
+            let participates = session_tasks.iter()
+                .any(|t| t.str_or("agent", "") == agent || t.str_or("from", "") == agent);
+            if !participates {
+                return text_result(format!("session not found: {}", session_id), true);
+            }
+            let skip = session_tasks.len().saturating_sub(limit);
+            let recent: Vec<Json> = session_tasks.into_iter()
+                .skip(skip)
+                .map(history_entry)
+                .collect();
+            text_result(Json::Arr(recent).stringify(), false)
         }
         "claim_task" | "submit_reply" | "ask_question" => {
             let id = args.str_or("id", "");
@@ -425,6 +493,7 @@ fn handle_mcp(cfg: &Config, state: &mut State, headers: &HashMap<String, String>
             ("instructions", Json::Str(format!(
                 "You are '{}'. Use list_my_tasks, claim_task, submit_reply, ask_question. \
                  Exchange tasks with list_agents / send_task_to_agent / list_my_sent_tasks. \
+                 Check prior conversation context with get_session_history when a task carries a sessionId. \
                  Share files with share_file / list_files / get_file.", agent))),
         ]),
         "ping" => obj(vec![]),
@@ -484,7 +553,7 @@ fn handle(
                 return (400, obj(vec![("error", s("agent and task required"))]).stringify());
             }
             let id = if doc.str_or("id", "").is_empty() { new_id(agent) } else { doc.str_or("id", "").to_string() };
-            let task = obj(vec![
+            let mut task = obj(vec![
                 ("id", s(&id)),
                 ("agent", s(agent)),
                 ("from", s(doc.str_or("from", "owner"))),
@@ -496,6 +565,7 @@ fn handle(
                 ("createdAt", s(&now_iso())),
                 ("updatedAt", s(&now_iso())),
             ]);
+            attach_session_context(&mut task, &doc);
             state.tasks.push(task.clone());
             save(cfg, state);
             (201, obj(vec![("task", task)]).stringify())
@@ -636,5 +706,179 @@ fn main() {
             }
             Err(e) => eprintln!("accept error: {}", e),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn test_cfg(name: &str) -> Config {
+        let mut tokens = HashMap::new();
+        tokens.insert("alpha".to_string(), "tok-alpha".to_string());
+        tokens.insert("beta".to_string(), "tok-beta".to_string());
+        tokens.insert("gamma".to_string(), "tok-gamma".to_string());
+        let path = std::env::temp_dir().join(format!(
+            "agentalk-test-{}-{}-{}.json",
+            name,
+            std::process::id(),
+            COUNTER.fetch_add(1, Ordering::Relaxed)
+        ));
+        Config {
+            tokens,
+            owner_token: "tok-owner".to_string(),
+            data_file: path.to_string_lossy().to_string(),
+        }
+    }
+
+    fn owner_headers() -> HashMap<String, String> {
+        let mut h = HashMap::new();
+        h.insert("authorization".to_string(), "Bearer tok-owner".to_string());
+        h
+    }
+
+    fn cleanup(cfg: &Config) {
+        let _ = std::fs::remove_file(&cfg.data_file);
+        let _ = std::fs::remove_file(format!("{}.tmp", cfg.data_file));
+    }
+
+    #[test]
+    fn post_tasks_stores_optional_session_id_and_context() {
+        let cfg = test_cfg("post-tasks");
+        let mut state = State::default();
+
+        let (status, body) = handle(
+            &cfg,
+            &mut state,
+            "POST",
+            "/tasks",
+            &owner_headers(),
+            r#"{"agent":"alpha","task":"follow up","sessionId":"room-1:sess-2","context":"prev turn"}"#,
+        );
+        assert_eq!(status, 201);
+        let doc = parse(&body).unwrap();
+        let task = doc.get("task").unwrap();
+        assert_eq!(task.str_or("sessionId", ""), "room-1:sess-2");
+        assert_eq!(task.str_or("context", ""), "prev turn");
+
+        let (status2, body2) = handle(
+            &cfg,
+            &mut state,
+            "POST",
+            "/tasks",
+            &owner_headers(),
+            r#"{"agent":"alpha","task":"plain task"}"#,
+        );
+        assert_eq!(status2, 201);
+        let doc2 = parse(&body2).unwrap();
+        let task2 = doc2.get("task").unwrap();
+        assert!(task2.is_null_or_missing("sessionId"));
+        assert!(task2.is_null_or_missing("context"));
+
+        cleanup(&cfg);
+    }
+
+    #[test]
+    fn send_task_to_agent_and_get_session_history_scope() {
+        let cfg = test_cfg("session-history");
+        let mut state = State::default();
+
+        let (status, _) = handle(
+            &cfg,
+            &mut state,
+            "POST",
+            "/tasks",
+            &owner_headers(),
+            r#"{"id":"t1","agent":"alpha","task":"first question","sessionId":"sess-A"}"#,
+        );
+        assert_eq!(status, 201);
+
+        let reply_res = call_tool(
+            &cfg,
+            &mut state,
+            "alpha",
+            "submit_reply",
+            &obj(vec![("id", s("t1")), ("reply", s("first answer"))]),
+        );
+        assert_eq!(reply_res.get("isError"), Some(&Json::Bool(false)));
+
+        let send_res = call_tool(
+            &cfg,
+            &mut state,
+            "alpha",
+            "send_task_to_agent",
+            &obj(vec![
+                ("to", s("beta")),
+                ("task", s("check second step")),
+                ("sessionId", s("sess-A")),
+                ("context", s("summary from alpha")),
+            ]),
+        );
+        assert_eq!(send_res.get("isError"), Some(&Json::Bool(false)));
+
+        let (status2, _) = handle(
+            &cfg,
+            &mut state,
+            "POST",
+            "/tasks",
+            &owner_headers(),
+            r#"{"id":"t3","agent":"beta","task":"third step","sessionId":"sess-A"}"#,
+        );
+        assert_eq!(status2, 201);
+
+        // Beta participates in sess-A and sees prior turns in chronological order, respecting limit.
+        let hist_res = call_tool(
+            &cfg,
+            &mut state,
+            "beta",
+            "get_session_history",
+            &obj(vec![("sessionId", s("sess-A")), ("limit", Json::Num(2.0))]),
+        );
+        assert_eq!(hist_res.get("isError"), Some(&Json::Bool(false)));
+        let text = hist_res
+            .get("content").unwrap()
+            .as_arr().unwrap()[0]
+            .str_or("text", "");
+        let items = parse(text).unwrap();
+        let arr = items.as_arr().unwrap();
+        assert_eq!(arr.len(), 2);
+        assert_eq!(arr[0].str_or("task", ""), "check second step");
+        assert_eq!(arr[1].str_or("task", ""), "third step");
+
+        // Alpha also participates and can fetch all 3 turns.
+        let hist_alpha = call_tool(
+            &cfg,
+            &mut state,
+            "alpha",
+            "get_session_history",
+            &obj(vec![("sessionId", s("sess-A"))]),
+        );
+        assert_eq!(hist_alpha.get("isError"), Some(&Json::Bool(false)));
+        let alpha_text = hist_alpha
+            .get("content").unwrap()
+            .as_arr().unwrap()[0]
+            .str_or("text", "");
+        let alpha_arr = parse(alpha_text).unwrap();
+        assert_eq!(alpha_arr.as_arr().unwrap().len(), 3);
+        assert_eq!(alpha_arr.as_arr().unwrap()[0].str_or("reply", ""), "first answer");
+
+        // Gamma does not participate in sess-A and must be denied.
+        let denied = call_tool(
+            &cfg,
+            &mut state,
+            "gamma",
+            "get_session_history",
+            &obj(vec![("sessionId", s("sess-A"))]),
+        );
+        assert_eq!(denied.get("isError"), Some(&Json::Bool(true)));
+
+        cleanup(&cfg);
+    }
+
+    #[test]
+    fn tools_list_includes_get_session_history() {
+        let list = tools_list();
+        let arr = list.as_arr().unwrap();
+        assert!(arr.iter().any(|t| t.str_or("name", "") == "get_session_history"));
     }
 }
