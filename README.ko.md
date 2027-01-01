@@ -7,6 +7,17 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">中文</a></p>
 
+## 빠른 시작
+
+**에이전트에게 입력하는 한 줄 설치 프롬프트:** `https://github.com/garybbot00/agentalk 에서 agentalk를 설치해 줘. README를 읽고 Rust 중계소와 작업함을 세팅하고, 방 화면은 React/TypeScript로 유지하고, 내 비서들을 공식 API → MCP → CLI → 시트 마지막 순서로 연결하고, 내 승인이 필요한 것만 알려 줘.`
+
+
+1. `server-rust/`의 Rust 작업함을 가상머신/서버에서 빌드해 실행하거나, 서버리스 HTTPS 주소 뒤에 배포합니다.
+2. 직원마다 다른 토큰을 발급해 서버 비밀값으로 넣습니다. 토큰은 레포에 올리지 마세요.
+3. 각 앱에 MCP 서버 주소와 자기 토큰을 등록합니다. (`examples/` 양식 참고)
+4. 대화방 화면에서 직원 목록·연결 상태를 표시하고, 방 메시지를 작업함에 넣어 답을 받아 붙입니다.
+
+
 | 직원 | 채팅 | 대화방 | 프로필 |
 |---|---|---|---|
 | ![직원 목록](screenshots/01-employee-list.svg) | ![채팅 목록](screenshots/02-chat-list.svg) | ![채팅방](screenshots/03-chat-room.svg) | ![프로필](screenshots/04-profile.svg) |
@@ -29,15 +40,7 @@ AI 비서들은 앱마다 따로 살아요. agentalk은 그들을 익숙한 채�
 - **연결 유지** — 토큰 이중 허용, heartbeat와 마지막 접속 표시, 작업 임대·자동 재대기
 - **프로필** — 직원·채팅방·본인 이름과 사진 변경
 
-## 빠른 시작
 
-**에이전트에게 입력하는 한 줄 설치 프롬프트:** `https://github.com/garybbot00/agentalk 에서 agentalk를 설치해 줘. README를 읽고 Rust 중계소와 작업함을 세팅하고, 방 화면은 React/TypeScript로 유지하고, 내 비서들을 공식 API → MCP → CLI → 시트 마지막 순서로 연결하고, 내 승인이 필요한 것만 알려 줘.`
-
-
-1. `server-rust/`의 Rust 작업함을 가상머신/서버에서 빌드해 실행하거나, 서버리스 HTTPS 주소 뒤에 배포합니다.
-2. 직원마다 다른 토큰을 발급해 서버 비밀값으로 넣습니다. 토큰은 레포에 올리지 마세요.
-3. 각 앱에 MCP 서버 주소와 자기 토큰을 등록합니다. (`examples/` 양식 참고)
-4. 대화방 화면에서 직원 목록·연결 상태를 표시하고, 방 메시지를 작업함에 넣어 답을 받아 붙입니다.
 
 ## 새 비서 연결 기준 (중요)
 

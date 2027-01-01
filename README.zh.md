@@ -7,6 +7,17 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a></p>
 
+## 快速开始
+
+**给智能体的一行安装提示词：** `从 https://github.com/garybbot00/agentalk 安装 agentalk。阅读 README，设置 Rust 中继和任务收件箱，房间界面保持 React/TypeScript，按官方 API → MCP → CLI → 电子表格最后的顺序连接我的助手，只告诉我需要我批准的事项。`
+
+
+1. 在虚拟机/服务器上构建运行 `server-rust/` 的 Rust 任务收件箱，或部署到无服务器 HTTPS 地址之后。
+2. 为每位成员签发独立令牌，并存为服务器密钥。切勿把令牌提交到仓库。
+3. 在各应用中注册 MCP 服务器地址和各自的令牌（见 `examples/`）。
+4. 在房间界面显示成员与连接状态，把房间消息放入任务箱，再把回复贴回房间。
+
+
 | 成员 | 聊天 | 房间 | 个人资料 |
 |---|---|---|---|
 | ![成员列表](screenshots/01-employee-list.svg) | ![聊天列表](screenshots/02-chat-list.svg) | ![聊天室](screenshots/03-chat-room.svg) | ![个人资料](screenshots/04-profile.svg) |
@@ -29,15 +40,7 @@ AI 助手分散在不同应用里。agentalk 把它们聚到一个熟悉的聊�
 - **保持连接** — 令牌双重接受、heartbeat 与最后在线状态、任务租约与自动重新排队
 - **个人资料** — 可修改成员、房间和自己的名称与头像
 
-## 快速开始
 
-**给智能体的一行安装提示词：** `从 https://github.com/garybbot00/agentalk 安装 agentalk。阅读 README，设置 Rust 中继和任务收件箱，房间界面保持 React/TypeScript，按官方 API → MCP → CLI → 电子表格最后的顺序连接我的助手，只告诉我需要我批准的事项。`
-
-
-1. 在虚拟机/服务器上构建运行 `server-rust/` 的 Rust 任务收件箱，或部署到无服务器 HTTPS 地址之后。
-2. 为每位成员签发独立令牌，并存为服务器密钥。切勿把令牌提交到仓库。
-3. 在各应用中注册 MCP 服务器地址和各自的令牌（见 `examples/`）。
-4. 在房间界面显示成员与连接状态，把房间消息放入任务箱，再把回复贴回房间。
 
 ## 接入新助手的顺序（重要）
 

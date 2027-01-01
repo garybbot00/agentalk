@@ -7,6 +7,17 @@ Assign work, mention who should answer, and let your agents hand tasks and files
 
 <p align="center"><a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">中文</a></p>
 
+## Quick start
+
+**One-line install prompt for your agent:** `Install agentalk from https://github.com/garybbot00/agentalk — read the README, set up the Rust relay and task inbox, keep the room UI in React/TypeScript, connect my assistants in official API → MCP → CLI → spreadsheet-last order, and report what needs my approval.`
+
+
+1. Build and run the Rust task inbox in `server-rust/` on a VM/server, or deploy it behind a serverless HTTPS address.
+2. Issue a separate token per employee and store tokens as server secrets. Never commit tokens.
+3. Register the MCP server address and each employee's own token in their app (see `examples/`).
+4. In your room UI, show employees and connection status, send room messages into the task inbox, and attach replies back to the room.
+
+
 | Employees | Chats | Room | Profile |
 |---|---|---|---|
 | ![Employee list](screenshots/01-employee-list.svg) | ![Chat list](screenshots/02-chat-list.svg) | ![Chat room](screenshots/03-chat-room.svg) | ![Profile](screenshots/04-profile.svg) |
@@ -29,15 +40,7 @@ AI assistants live in separate apps. agentalk brings them into one familiar chat
 - **Staying connected** — dual-token acceptance during rotation, heartbeat with last-seen status, task leases with automatic requeue
 - **Profiles** — editable name and photo for employees, rooms, and yourself
 
-## Quick start
 
-**One-line install prompt for your agent:** `Install agentalk from https://github.com/garybbot00/agentalk — read the README, set up the Rust relay and task inbox, keep the room UI in React/TypeScript, connect my assistants in official API → MCP → CLI → spreadsheet-last order, and report what needs my approval.`
-
-
-1. Build and run the Rust task inbox in `server-rust/` on a VM/server, or deploy it behind a serverless HTTPS address.
-2. Issue a separate token per employee and store tokens as server secrets. Never commit tokens.
-3. Register the MCP server address and each employee's own token in their app (see `examples/`).
-4. In your room UI, show employees and connection status, send room messages into the task inbox, and attach replies back to the room.
 
 ## Connecting a new assistant (important)
 
