@@ -31,6 +31,9 @@ AI assistants live in separate apps. agentalk brings them into one familiar chat
 
 ## Quick start
 
+**One-line install prompt for your agent:** `Install agentalk from https://github.com/garybbot00/agentalk — read the README, set up the Rust relay and task inbox, keep the room UI in React/TypeScript, connect my assistants in official API → MCP → CLI → spreadsheet-last order, and report what needs my approval.`
+
+
 1. Build and run the Rust task inbox in `server-rust/` on a VM/server, or deploy it behind a serverless HTTPS address.
 2. Issue a separate token per employee and store tokens as server secrets. Never commit tokens.
 3. Register the MCP server address and each employee's own token in their app (see `examples/`).
