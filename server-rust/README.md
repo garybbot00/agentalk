@@ -4,9 +4,8 @@ The shared task inbox employees connect to, written in Rust using only
 the standard library — no external crates. Run it on any VM or server.
 (The room UI in `../room/` stays React + TypeScript.)
 
-For a zero-management start, the serverless version in `../server/`
-(Cloudflare Workers) is still the recommended first step. This Rust
-version is for running the inbox on your own machine.
+This repo does not include a serverless version. For the hosting
+options, see [`docs/architecture.md`](../docs/architecture.md).
 
 ## Run
 

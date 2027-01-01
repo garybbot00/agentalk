@@ -9,14 +9,37 @@
 
 ## クイックスタート
 
-**エージェントへの1行インストールプロンプト:** `https://github.com/garybbot00/agentalk から agentalk をインストールして。READMEを読み、Rustリレーとタスク受信箱を設定し、ルーム画面はReact/TypeScriptのまま、私のアシスタントを公式API → MCP → CLI → スプレッドシート最後の順で接続し、私の承認が必要なものだけ教えて。`
+お使いのAIエージェントに貼り付けてください。
 
+```text
+https://github.com/garybbot00/agentalk のREADMEを読んでインストールして。私の承認が必要なことだけ聞いて。
+```
 
-1. `server-rust/` のRustタスク受信箱をVM/サーバーでビルドして実行するか、サーバーレスHTTPSアドレスの後ろにデプロイします。
-2. メンバーごとに別のトークンを発行し、サーバーのシークレットとして保存します。トークンをリポジトリに入れないでください。
-3. 各アプリに MCP サーバーのアドレスと自分のトークンを登録します（`examples/` 参照）。
-4. ルーム画面でメンバーと接続状態を表示し、メッセージをタスク受信トレイに入れて返信を貼り戻します。
+> ルーム画面には、`@hatch/space-sdk` を提供する別のホストが必要です。[`room/README.md`](room/README.md) をご覧ください。
 
+<details>
+<summary>手動でインストールする</summary>
+
+**1. タスク受信箱を起動（Rustが必要）**
+
+```bash
+git clone https://github.com/garybbot00/agentalk
+cd agentalk/server-rust
+AGENTALK_TOKENS_JSON='{"alpha":"<メンバーのトークン>"}' \
+AGENTALK_OWNER_TOKEN='<オーナーのトークン>' \
+cargo run --release
+```
+
+**2. アシスタントを接続（Claude Codeの例、新しいターミナルで）**
+
+```bash
+claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
+  --header "Authorization: Bearer <メンバーのトークン>"
+```
+
+トークンはメンバーごとに分け、リポジトリに入れないでください。別の端末から接続するにはHTTPSが必要です。[サーバーガイド](server-rust/README.md)をご覧ください。
+
+</details>
 
 | メンバー | チャット | ルーム | プロフィール |
 |---|---|---|---|

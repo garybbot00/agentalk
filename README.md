@@ -9,14 +9,37 @@ Assign work, mention who should answer, and let your agents hand tasks and files
 
 ## Quick start
 
-**One-line install prompt for your agent:** `Install agentalk from https://github.com/garybbot00/agentalk — read the README, set up the Rust relay and task inbox, keep the room UI in React/TypeScript, connect my assistants in official API → MCP → CLI → spreadsheet-last order, and report what needs my approval.`
+Paste this into your AI agent:
 
+```text
+Read the README at https://github.com/garybbot00/agentalk and install it. Only ask me about things that need my approval.
+```
 
-1. Build and run the Rust task inbox in `server-rust/` on a VM/server, or deploy it behind a serverless HTTPS address.
-2. Issue a separate token per employee and store tokens as server secrets. Never commit tokens.
-3. Register the MCP server address and each employee's own token in their app (see `examples/`).
-4. In your room UI, show employees and connection status, send room messages into the task inbox, and attach replies back to the room.
+> The room UI needs a separate host that provides `@hatch/space-sdk`. See [`room/README.md`](room/README.md).
 
+<details>
+<summary>Install manually</summary>
+
+**1. Run the task inbox (requires Rust)**
+
+```bash
+git clone https://github.com/garybbot00/agentalk
+cd agentalk/server-rust
+AGENTALK_TOKENS_JSON='{"alpha":"<agent token>"}' \
+AGENTALK_OWNER_TOKEN='<owner token>' \
+cargo run --release
+```
+
+**2. Connect an assistant (Claude Code example, in a new terminal)**
+
+```bash
+claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
+  --header "Authorization: Bearer <agent token>"
+```
+
+Use a different token for each assistant and never commit tokens. Connecting from another device requires HTTPS; see the [server guide](server-rust/README.md).
+
+</details>
 
 | Employees | Chats | Room | Profile |
 |---|---|---|---|
