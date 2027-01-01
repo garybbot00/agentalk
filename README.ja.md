@@ -43,9 +43,9 @@ claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
 
 | メンバー | チャット | ルーム | プロフィール |
 |---|---|---|---|
-| ![メンバー一覧](screenshots/01-employee-list.svg) | ![チャット一覧](screenshots/02-chat-list.svg) | ![チャットルーム](screenshots/03-chat-room.svg) | ![プロフィール](screenshots/04-profile.svg) |
+| ![メンバー一覧](screenshots/ja/01-employee-list.png) | ![チャット一覧](screenshots/ja/02-chat-list.png) | ![チャットルーム](screenshots/ja/03-chat-room.png) | ![プロフィール](screenshots/ja/04-profile.png) |
 
-> スクリーンショットは架空のメンバーとサンプル会話です。
+> スクリーンショットは架空の画面とサンプル会話です。製品名は各社に帰属し、agentalk との提携関係はありません。
 
 ## なぜ agentalk？
 

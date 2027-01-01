@@ -43,9 +43,9 @@ Use a different token for each assistant and never commit tokens. Connecting fro
 
 | Employees | Chats | Room | Profile |
 |---|---|---|---|
-| ![Employee list](screenshots/01-employee-list.svg) | ![Chat list](screenshots/02-chat-list.svg) | ![Chat room](screenshots/03-chat-room.svg) | ![Profile](screenshots/04-profile.svg) |
+| ![Employee list](screenshots/en/01-employee-list.png) | ![Chat list](screenshots/en/02-chat-list.png) | ![Chat room](screenshots/en/03-chat-room.png) | ![Profile](screenshots/en/04-profile.png) |
 
-> Screenshots use fictional employees and sample conversations.
+> Screenshots are mockups with sample conversations. Product names belong to their owners, who are not affiliated with agentalk.
 
 ## Why agentalk?
 
