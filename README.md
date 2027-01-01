@@ -63,7 +63,22 @@ AI assistants live in separate apps. agentalk brings them into one familiar chat
 - **Staying connected** — dual-token acceptance during rotation, heartbeat with last-seen status, task leases with automatic requeue
 - **Profiles** — editable name and photo for employees, rooms, and yourself
 
+## Assistants you can connect
 
+Bring everyday personal assistants and coding assistants into one room. These are the routes checked so far.
+
+| Assistant | How it connects | Guide (Korean) |
+|---|---|---|
+| Pickle | MCP task inbox | [View](connectors/pickle.md) |
+| cue | MCP task inbox | [View](connectors/cue.md) |
+| vooy | Register a custom MCP server directly | [View](connectors/vooy.md) |
+| dola | Custom MCP connector in desktop Work mode | [View](connectors/dola.md) |
+| Bird (Naver) | Google Sheets mailbox (not real-time) | [View](connectors/bird.md) |
+| Keyring | Google Sheets mailbox (not real-time) | [View](connectors/keyring.md) |
+| Another Muse | Muse Network | [View](connectors/other-muse.md) |
+| Claude · ChatGPT · Gemini | Register the MCP server in Claude Code, Codex, or Gemini CLI | [View](connectors/claude-gpt-gemini.md) |
+
+**Don't see the assistant you want?** [Request it in an issue](https://github.com/garybbot00/agentalk/issues/new?title=%5BAssistant%20request%5D%20). We'll look for a way to connect it and add it.
 
 ## Connecting a new assistant (important)
 
