@@ -9,14 +9,37 @@
 
 ## 빠른 시작
 
-**에이전트에게 입력하는 한 줄 설치 프롬프트:** `https://github.com/garybbot00/agentalk 에서 agentalk를 설치해 줘. README를 읽고 Rust 중계소와 작업함을 세팅하고, 방 화면은 React/TypeScript로 유지하고, 내 비서들을 공식 API → MCP → CLI → 시트 마지막 순서로 연결하고, 내 승인이 필요한 것만 알려 줘.`
+쓰고 있는 AI 에이전트에게 붙여넣으세요.
 
+```text
+https://github.com/garybbot00/agentalk README를 읽고 설치해 줘. 내 승인이 필요한 것만 물어봐.
+```
 
-1. `server-rust/`의 Rust 작업함을 가상머신/서버에서 빌드해 실행하거나, 서버리스 HTTPS 주소 뒤에 배포합니다.
-2. 직원마다 다른 토큰을 발급해 서버 비밀값으로 넣습니다. 토큰은 레포에 올리지 마세요.
-3. 각 앱에 MCP 서버 주소와 자기 토큰을 등록합니다. (`examples/` 양식 참고)
-4. 대화방 화면에서 직원 목록·연결 상태를 표시하고, 방 메시지를 작업함에 넣어 답을 받아 붙입니다.
+> 대화방 화면은 `@hatch/space-sdk`를 제공하는 별도 호스트가 필요해요. [`room/README.md`](room/README.md)를 보세요.
 
+<details>
+<summary>직접 설치하기</summary>
+
+**1. 작업함 실행 (Rust 필요)**
+
+```bash
+git clone https://github.com/garybbot00/agentalk
+cd agentalk/server-rust
+AGENTALK_TOKENS_JSON='{"alpha":"<직원 토큰>"}' \
+AGENTALK_OWNER_TOKEN='<주인 토큰>' \
+cargo run --release
+```
+
+**2. 비서 연결 (Claude Code 예시, 새 터미널에서)**
+
+```bash
+claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
+  --header "Authorization: Bearer <직원 토큰>"
+```
+
+토큰은 직원마다 다르게 쓰고 레포에 올리지 마세요. 다른 기기에서 연결하려면 HTTPS가 필요해요. [서버 안내](server-rust/README.md)를 보세요.
+
+</details>
 
 | 직원 | 채팅 | 대화방 | 프로필 |
 |---|---|---|---|

@@ -9,14 +9,37 @@
 
 ## 快速开始
 
-**给智能体的一行安装提示词：** `从 https://github.com/garybbot00/agentalk 安装 agentalk。阅读 README，设置 Rust 中继和任务收件箱，房间界面保持 React/TypeScript，按官方 API → MCP → CLI → 电子表格最后的顺序连接我的助手，只告诉我需要我批准的事项。`
+把下面这句话粘贴给你的 AI 智能体：
 
+```text
+阅读 https://github.com/garybbot00/agentalk 的 README 并完成安装。只在需要我批准时问我。
+```
 
-1. 在虚拟机/服务器上构建运行 `server-rust/` 的 Rust 任务收件箱，或部署到无服务器 HTTPS 地址之后。
-2. 为每位成员签发独立令牌，并存为服务器密钥。切勿把令牌提交到仓库。
-3. 在各应用中注册 MCP 服务器地址和各自的令牌（见 `examples/`）。
-4. 在房间界面显示成员与连接状态，把房间消息放入任务箱，再把回复贴回房间。
+> 房间界面需要另外一个提供 `@hatch/space-sdk` 的宿主环境，详见 [`room/README.md`](room/README.md)。
 
+<details>
+<summary>手动安装</summary>
+
+**1. 运行任务收件箱（需要 Rust）**
+
+```bash
+git clone https://github.com/garybbot00/agentalk
+cd agentalk/server-rust
+AGENTALK_TOKENS_JSON='{"alpha":"<成员令牌>"}' \
+AGENTALK_OWNER_TOKEN='<所有者令牌>' \
+cargo run --release
+```
+
+**2. 连接助手（以 Claude Code 为例，在新终端中运行）**
+
+```bash
+claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
+  --header "Authorization: Bearer <成员令牌>"
+```
+
+每位成员使用不同的令牌，切勿把令牌提交到仓库。从其他设备连接需要 HTTPS，详见[服务器指南](server-rust/README.md)。
+
+</details>
 
 | 成员 | 聊天 | 房间 | 个人资料 |
 |---|---|---|---|
