@@ -43,7 +43,7 @@ claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
 
 | 成员 | 聊天 | 房间 | 个人资料 |
 |---|---|---|---|
-| ![成员列表](screenshots/01-employee-list.svg) | ![聊天列表](screenshots/02-chat-list.svg) | ![聊天室](screenshots/03-chat-room.svg) | ![个人资料](screenshots/04-profile.svg) |
+| ![成员列表](screenshots/zh/01-employee-list.png) | ![聊天列表](screenshots/zh/02-chat-list.png) | ![聊天室](screenshots/zh/03-chat-room.png) | ![个人资料](screenshots/zh/04-profile.png) |
 
 > 截图为虚构成员和示例对话。
 

@@ -43,7 +43,7 @@ claude mcp add --transport http agentalk http://127.0.0.1:8787/mcp \
 
 | 직원 | 채팅 | 대화방 | 프로필 |
 |---|---|---|---|
-| ![직원 목록](screenshots/01-employee-list.svg) | ![채팅 목록](screenshots/02-chat-list.svg) | ![채팅방](screenshots/03-chat-room.svg) | ![프로필](screenshots/04-profile.svg) |
+| ![직원 목록](screenshots/ko/01-employee-list.png) | ![채팅 목록](screenshots/ko/02-chat-list.png) | ![채팅방](screenshots/ko/03-chat-room.png) | ![프로필](screenshots/ko/04-profile.png) |
 
 > 스크린샷은 가상 직원·가상 대화 예시입니다.
 
