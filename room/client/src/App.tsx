@@ -50,6 +50,7 @@ import {
 } from "lucide-react";
 import type { Actions } from "../../server/src/actions";
 import { api, type ApiResponse } from "./api";
+import { CONNECT_URL, HOST_TEXT, canReachDirectly } from "./host";
 
 const FIELDS = actionFields<typeof Actions>();
 
@@ -215,7 +216,7 @@ function connectionMethod(p: Participant): string {
   const target = p.connectionTarget ? ` 연결 정보: ${p.connectionTarget}` : " 연결 정보는 아직 입력되지 않았어요.";
   if (p.status === "connected")
     return `${label}으로 연결이 확인됐어요 (${p.statusLabel}).${target}`;
-  return `${label} 연결 대기예요.${target} 연결 시험과 실제 답 확인 전까지 보낸 내용은 보관만 돼요.`;
+  return `${label} 연결 대기예요.${target} ${HOST_TEXT.waiting}`;
 }
 
 function assignableText(p: Participant): string {
@@ -223,7 +224,7 @@ function assignableText(p: Participant): string {
     return "메시지와 작업을 바로 맡기실 수 있어요. 조사, 문서 작성, 실행 전반을 맡아요.";
   if (p.status === "connected")
     return `${p.role} — ${platformLabel(p.platformType)} 통로로 일을 맡기실 수 있어요.`;
-  return "지금 보내시면 전달되지 않고 이 방에 보관만 돼요. 연결 시험과 실제 답 확인 뒤 맡기실 수 있어요.";
+  return HOST_TEXT.assignWaiting;
 }
 
 function bubbleTime(iso: string) {
@@ -1587,6 +1588,10 @@ export function App() {
   }, []);
   const handleProfile = openProfile;
   const openAddEmployee = useCallback(() => {
+    if (CONNECT_URL) {
+      window.location.href = CONNECT_URL;
+      return;
+    }
     setDetailStack((s) => [
       ...s.filter((v) => v.type !== "addEmployee"),
       { type: "addEmployee" as const },
@@ -1908,8 +1913,8 @@ export function App() {
   }
 
   const effectiveRecipients = effectiveMentions.length > 0 ? effectiveMentions : inRoomRecipients;
-  const willReach = effectiveRecipients.filter((s) => s === "main-agent");
-  const willStore = effectiveRecipients.filter((s) => s !== "main-agent");
+  const willReach = effectiveRecipients.filter((s) => canReachDirectly(bySlug.get(s)));
+  const willStore = effectiveRecipients.filter((s) => !canReachDirectly(bySlug.get(s)));
   const composerBlocked = !room || !session || room.archived || session.archived;
   const recipientsAreAll =
     room !== undefined &&
@@ -2240,9 +2245,7 @@ export function App() {
               <h3 className="px-4 pt-4 pb-1 text-sm text-[var(--dim)]">연결 대기 {waitingEmployees.length}</h3>
               <ul>{filteredEmployees(waitingEmployees).map(employeeRow)}</ul>
               <p className="px-4 pt-4 text-sm text-[var(--dim)]">
-                위 직원 추가에서 플랫폼별 연결 안내를 따라 새 직원을 넣을 수 있어요. 직원을
-                누르면 역할·연결 정보·시험 결과와 삭제까지 관리할 수 있어요, 사용자님. 연결 대기
-                직원에게 보낸 내용은 전달되지 않고 보관만 돼요.
+                {HOST_TEXT.employees}
               </p>
             </div>
           </>
@@ -2713,8 +2716,8 @@ export function App() {
                   <p className="mt-1 text-sm text-[var(--dim)]">
                     아래에서 첫 메시지를 보내 보세요.{" "}
                     {room.isAll
-                      ? "전체방에는 연결된 직원만 보여요. 메인 에이전트에게는 바로 전달돼 답이 여기로 돌아오고, 연결됐지만 이 방에서 바로 닿지 않는 직원 몫은 전달된 척하지 않고 보관해 둘게요."
-                      : "메인 에이전트에게는 바로 전달돼 답이 여기로 돌아오고, 나머지 직원에게는 이 방에서 바로 전달되는 통로가 아직 없어 전달된 척하지 않고 보관해 둘게요."}
+                      ? HOST_TEXT.allRoom
+                      : HOST_TEXT.partialRoom}
                   </p>
                 </div>
               )}
@@ -2870,7 +2873,7 @@ export function App() {
                       {willReach.length > 0 &&
                         `${willReach.map((s) => bySlug.get(s)?.name).join(", ")}에게는 지금 바로 전달돼요. `}
                       {willStore.length > 0 &&
-                        `${willStore.map((s) => bySlug.get(s)?.name).join(", ")}은(는) 이 방에서 바로 전달되는 통로가 아직 없어, 전달하지 않고 보관만 해요.`}
+                        `${willStore.map((s) => bySlug.get(s)?.name).join(", ")}은(는) ${HOST_TEXT.willStore}`}
                       {effectiveRecipients.includes("advisor-agent") &&
                         " 연결됐지만 이 방에서 바로 닿지 않는 직원 몫은 보관해 둬요."}
                     </p>
@@ -5740,7 +5743,7 @@ function MorePane({
         <section aria-label="연결 현황" className="px-4 pt-5">
           <h3 className="font-bold">연결 현황</h3>
           <p className="mt-1 text-sm text-[var(--dim)]">
-            메인 에이전트는 이 방에서 바로 답해요. 연결됐지만 자동 전달 통로가 없는 직원은 보관만 되고, 공유 작업함으로 연결된 직원은 작업함으로 일을 맡기실 수 있어요.
+            {HOST_TEXT.connections}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <button
@@ -5939,28 +5942,39 @@ function MorePane({
           </ul>
         </section>
 
-        <section aria-label="휴대폰과 컴퓨터에서 바로 쓰려면" className="px-4 pt-5">
-          <h3 className="font-bold">휴대폰·컴퓨터에서 바로 쓰려면</h3>
-          <p className="mt-1 text-sm">
-            이 참고 구현은 호스트 앱 안에서 열리는 공간을 전제로 해요. 브라우저 주소만으로 바로 여는
-            <strong>독립 웹 주소</strong>를 만들려면 별도 호스팅과 로그인이 필요해요.
-          </p>
-          <ul className="mt-2 flex flex-col gap-2 text-sm">
-            {[
-              ["독립 웹 주소", "도메인이나 호스팅에 이 방을 따로 올려야 브라우저에서 바로 열려요."],
-              ["로그인·본인 확인", "주소가 생기면 주인만 들어올 수 있게 로그인을 붙여야 해요."],
-              ["보안 설정", "HTTPS 암호화와 접근 권한을 걸고, 접속 비밀키는 서버 쪽 금고에만 보관해야 해요."],
-              [
-                "직원 연결 통로",
-                "독립 주소로 옮겨도 각 직원은 연결 통로(공유 MCP 작업함·중계소 등)가 확인돼야 실제로 답할 수 있어요.",
-              ],
-            ].map(([title, desc]) => (
-              <li key={title}>
-                <strong>{title}</strong> — {desc}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {CONNECT_URL ? (
+          <section aria-label="비서 연결과 설정" className="px-4 pt-5">
+            <a
+              href={CONNECT_URL}
+              className="block rounded-xl bg-[var(--accent)] px-4 py-3 text-center font-bold text-[var(--on-accent)]"
+            >
+              비서 연결·설정
+            </a>
+          </section>
+        ) : (
+          <section aria-label="휴대폰과 컴퓨터에서 바로 쓰려면" className="px-4 pt-5">
+            <h3 className="font-bold">휴대폰·컴퓨터에서 바로 쓰려면</h3>
+            <p className="mt-1 text-sm">
+              이 참고 구현은 호스트 앱 안에서 열리는 공간을 전제로 해요. 브라우저 주소만으로 바로 여는
+              <strong>독립 웹 주소</strong>를 만들려면 별도 호스팅과 로그인이 필요해요.
+            </p>
+            <ul className="mt-2 flex flex-col gap-2 text-sm">
+              {[
+                ["독립 웹 주소", "도메인이나 호스팅에 이 방을 따로 올려야 브라우저에서 바로 열려요."],
+                ["로그인·본인 확인", "주소가 생기면 주인만 들어올 수 있게 로그인을 붙여야 해요."],
+                ["보안 설정", "HTTPS 암호화와 접근 권한을 걸고, 접속 비밀키는 서버 쪽 금고에만 보관해야 해요."],
+                [
+                  "직원 연결 통로",
+                  "독립 주소로 옮겨도 각 직원은 연결 통로(공유 MCP 작업함·중계소 등)가 확인돼야 실제로 답할 수 있어요.",
+                ],
+              ].map(([title, desc]) => (
+                <li key={title}>
+                  <strong>{title}</strong> — {desc}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </>
   );
