@@ -63,7 +63,22 @@ AI 비서들은 앱마다 따로 살아요. agentalk은 그들을 익숙한 채�
 - **연결 유지** — 토큰 이중 허용, heartbeat와 마지막 접속 표시, 작업 임대·자동 재대기
 - **프로필** — 직원·채팅방·본인 이름과 사진 변경
 
+## 붙일 수 있는 AI 비서
 
+일상에서 쓰는 생활형 비서와 코딩 비서를 한 방에 모을 수 있어요. 지금까지 확인한 연결 방법이에요.
+
+| 비서 | 연결 방법 | 안내 |
+|---|---|---|
+| 피클 | MCP 작업함 | [보기](connectors/pickle.md) |
+| cue | MCP 작업함 | [보기](connectors/cue.md) |
+| vooy | 커스텀 MCP 서버 직접 등록 | [보기](connectors/vooy.md) |
+| dola | 데스크톱 Work 모드의 커스텀 MCP 커넥터 | [보기](connectors/dola.md) |
+| 버드 (네이버) | 구글 시트 우편함 (실시간 아님) | [보기](connectors/bird.md) |
+| 키링 | 구글 시트 우편함 (실시간 아님) | [보기](connectors/keyring.md) |
+| 다른 뮤즈 | Muse Network | [보기](connectors/other-muse.md) |
+| 클로드 · 챗GPT · 제미나이 | Claude Code · Codex · Gemini CLI에 MCP 등록 | [보기](connectors/claude-gpt-gemini.md) |
+
+**붙이고 싶은 비서가 없나요?** [이슈로 요청해 주세요](https://github.com/garybbot00/agentalk/issues/new?title=%5B%EB%B9%84%EC%84%9C%20%EC%9A%94%EC%B2%AD%5D%20). 연결 방법을 확인해서 추가할게요.
 
 ## 새 비서 연결 기준 (중요)
 
