@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f2f2f4;
+  --text: #1a1a1a;
+  --dim: #8a8a8e;
+  --border: #ececf0;
+  --accent: #fee500;
+  --on-accent: #191919;
+  --ok: #1db954;
+  --wait: #f08c00;
+  --radius: 14px;
+  --chat-bg: #b2c7d9;
+  --bubble-me: #fee500;
+  --bubble-other: #ffffff;
+  --rail-bg: #ececed;
+  --badge: #ff3b30;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --surface: #1e1e1e;
+    --surface-alt: #2a2a2a;
+    --text: #f2f2f2;
+    --dim: #9a9aa0;
+    --border: #2e2e2e;
+    --chat-bg: #1c242e;
+    --bubble-other: #2c2c2e;
+    --rail-bg: #101010;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary {
+    min-height: 2.25rem;
+  }
+  body {
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+}
+
+.kakao-root button:focus-visible,
+.kakao-root input:focus-visible,
+.kakao-root textarea:focus-visible,
+.kakao-root select:focus-visible {
+  outline: 2px solid #3b4cc0;
+  outline-offset: 2px;
+}
+
+/* 카톡 프로필 특유의 둥근 사각형(스쿼클) */
+.squircle {
+  border-radius: 38%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.squircle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 말풍선 꼬리 */
+.bubble-me {
+  border-radius: 14px;
+  border-top-right-radius: 3px;
+  background: var(--bubble-me);
+  color: #191919;
+}
+.bubble-other {
+  border-radius: 14px;
+  border-top-left-radius: 3px;
+  background: var(--bubble-other);
+  color: var(--text);
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-up { animation: sheet-up 0.22s ease-out; }
+
+@keyframes drawer-in {
+  from { transform: translateX(32px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.drawer-in { animation: drawer-in 0.22s ease-out; }
+
+/* 새 답이 오면 탭 배지가 통통 튀어 눈에 띄어요. */
+@keyframes badge-pop {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.45); }
+  55% { transform: scale(0.9); }
+  75% { transform: scale(1.2); }
+}
+.badge-pop { animation: badge-pop 0.7s ease-in-out 3; }
+
+/* 답 도착 알림이 아래에서 살짝 떠올라요. */
+@keyframes toast-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.toast-in { animation: toast-in 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-up, .drawer-in, .badge-pop, .toast-in { animation: none; }
+}

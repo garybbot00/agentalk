@@ -1,0 +1,5 @@
+tokens.json
+connect-*.txt
+*.log
+.env
+__pycache__/

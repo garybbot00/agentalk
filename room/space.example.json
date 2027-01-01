@@ -1,0 +1,7 @@
+{
+  "description": "여러 AI 비서와 컴퓨터 에이전트를 한곳에 모아 대화하고 일을 맡기는 대화방입니다.",
+  "entry": "client/dist/index.html",
+  "name": "agentalk",
+  "runtime": "typescript",
+  "slug": "agentalk-room"
+}

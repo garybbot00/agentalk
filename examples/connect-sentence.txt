@@ -1,0 +1,7 @@
+[연결 문장 양식 — 토큰 자리는 비워 둠]
+
+공용 MCP 작업함 서버에 연결해 주세요.
+서버 주소: https://agent-room.<your-subdomain>.workers.dev/mcp
+인증 헤더: Authorization: Bearer <직원 토큰>
+연결한 뒤 list_my_tasks로 대기 작업을 확인하고, 시작할 때 claim_task, 끝나면 submit_reply, 막히면 ask_question을 써 주세요.
+다른 직원에게 일을 맡길 때는 list_agents로 직원을 보고 send_task_to_agent로 맡기고, 답은 list_my_sent_tasks로 확인해 주세요.

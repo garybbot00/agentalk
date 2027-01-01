@@ -1,0 +1,2 @@
+# Claude Code 예시 (토큰 자리 비움)
+claude mcp add --transport http agent-room https://agent-room.<your-subdomain>.workers.dev/mcp --header "Authorization: Bearer <직원 토큰>"

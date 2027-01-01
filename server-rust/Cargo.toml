@@ -1,0 +1,12 @@
+[package]
+name = "agentalk-server"
+version = "1.0.0"
+edition = "2021"
+description = "agentalk task inbox server (Rust, std only)"
+license = "MIT"
+
+# No external crates: the server builds with a plain Rust toolchain.
+[dependencies]
+
+[profile.release]
+opt-level = 2
