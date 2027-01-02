@@ -68,6 +68,27 @@
   }
 }
 
+.room-message-input {
+  --input-padding: 0.625rem;
+  --input-max-height: calc(8 * var(--text-base--line-height) + 2 * var(--input-padding));
+  padding-block: var(--input-padding);
+  max-height: var(--input-max-height);
+  field-sizing: content;
+}
+
+@supports (height: 1lh) {
+  .room-message-input {
+    --input-max-height: calc(8lh + 2 * var(--input-padding));
+  }
+}
+
+/* Leave room for the header, composer padding and a portion of the chat history. */
+@supports (height: 1dvh) {
+  .room-message-input {
+    max-height: min(var(--input-max-height), max(2.75rem, 100dvh - 9rem - env(safe-area-inset-bottom, 0px)));
+  }
+}
+
 .kakao-root button:focus-visible,
 .kakao-root input:focus-visible,
 .kakao-root textarea:focus-visible,

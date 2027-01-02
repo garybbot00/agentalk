@@ -1916,6 +1916,31 @@ export function App() {
   const willReach = effectiveRecipients.filter((s) => canReachDirectly(bySlug.get(s)));
   const willStore = effectiveRecipients.filter((s) => !canReachDirectly(bySlug.get(s)));
   const composerBlocked = !room || !session || room.archived || session.archived;
+
+  const resizeBody = useCallback(() => {
+    const input = bodyRef.current;
+    if (!input || CSS.supports("field-sizing", "content")) return;
+    // Reset the height so the textarea can shrink in browsers without field-sizing support.
+    input.style.height = "auto";
+    input.style.height = `${input.scrollHeight}px`;
+  }, []);
+
+  useLayoutEffect(() => {
+    resizeBody();
+  }, [body, composerBlocked, screen, detailOpen, resizeBody]);
+
+  useEffect(() => {
+    const input = bodyRef.current;
+    if (!input || CSS.supports("field-sizing", "content") || typeof ResizeObserver === "undefined") return;
+    let width = input.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (input.clientWidth === width) return;
+      width = input.clientWidth;
+      resizeBody();
+    });
+    observer.observe(input);
+    return () => observer.disconnect();
+  }, [composerBlocked, screen, detailOpen, resizeBody]);
   const recipientsAreAll =
     room !== undefined &&
     inRoomRecipients.length === room.participantSlugs.length &&
@@ -2677,7 +2702,7 @@ export function App() {
               </button>
             </header>
 
-            <div className="relative flex min-h-0 flex-1">
+            <div className="relative flex min-h-[min(4.5rem,20%)] flex-1">
             <div
               ref={feedRef}
               onScroll={(e) => {
@@ -2791,7 +2816,7 @@ export function App() {
             ) : (
               <form
                 onSubmit={submit}
-                className="bg-[var(--surface)] pb-safe"
+                className="min-h-0 overflow-y-auto bg-[var(--surface)] pb-safe"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
                   e.preventDefault();
@@ -2800,7 +2825,7 @@ export function App() {
               >
                 {showComposerOptions && (
                   <div className="max-h-64 overflow-y-auto border-b border-[var(--border)] px-4 py-3">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-bold">보내는 방식</span>
                       <div className="flex rounded-full bg-[var(--surface-alt)] p-0.5" role="group" aria-label="메시지 종류">
                         {(
@@ -3012,7 +3037,7 @@ export function App() {
                     {bodyError}
                   </p>
                 )}
-                <div className="flex items-end gap-1.5 px-2 py-2 lg:px-4 2xl:px-6">
+                <div className="sticky bottom-0 flex items-end gap-1.5 bg-[var(--surface)] px-2 py-2 max-[300px]:gap-0 max-[300px]:px-1 lg:px-4 2xl:px-6">
                   <button
                     type="button"
                     aria-label="받는 직원과 보내는 방식 고르기"
@@ -3079,6 +3104,11 @@ export function App() {
                       }
                     }}
                     onKeyDown={(e) => {
+                      if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
+                      if (e.key === "Enter" && (e.altKey || e.shiftKey)) {
+                        setMentionQuery(null);
+                        return;
+                      }
                       if (mentionQuery !== null && mentionCandidates.length > 0) {
                         if (e.key === "ArrowDown") {
                           e.preventDefault();
@@ -3103,7 +3133,7 @@ export function App() {
                         setMentionQuery(null);
                         return;
                       }
-                      if (e.key === "Enter" && !e.shiftKey) {
+                      if (e.key === "Enter") {
                         e.preventDefault();
                         if ((body.trim() || pendingFiles.length > 0) && effectiveRecipients.length > 0) post.mutate();
                         else if (!body.trim() && pendingFiles.length === 0)
@@ -3117,7 +3147,7 @@ export function App() {
                         ? "맡길 일 입력"
                         : "메시지 입력"
                     }
-                    className="max-h-28 min-h-10 flex-1 resize-none rounded-[20px] bg-[var(--surface-alt)] px-4 py-2.5 text-base outline-none"
+                    className="room-message-input min-h-10 min-w-0 flex-1 resize-none overflow-y-auto rounded-[20px] bg-[var(--surface-alt)] px-4 text-base outline-none"
                   />
                   <button
                     type="submit"
