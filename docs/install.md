@@ -4,15 +4,18 @@
 
 Install the room in **one place that stays on**. Your phone and computers open the same address, and your assistants connect to it too. The room's screens are in Korean for now.
 
-| Option | Good for | Keep in mind |
+There are **two paths**. Pick one.
+
+| Path | Good for | Keep in mind |
 |---|---|---|
-| **[1. Ask an assistant](#1-ask-an-assistant-easiest)** | First-time installers | Its virtual machine must stay on |
-| **[2. Your home computer](#2-your-home-computer)** | Anyone with an always-on computer | The room stops when the computer does |
-| **[3. A small server](#3-a-small-server)** | Anyone who would rather not keep a computer on | Usually has a monthly cost |
+| **[A. Your assistant's virtual machine](#a-your-assistants-virtual-machine-easiest)** | First-time installers | The virtual machine must stay on and provide an outside `https` address |
+| **[B. Your own Windows or Mac computer](#b-your-own-windows-or-mac-computer-completely-free)** | Anyone who wants it completely free | Uses a computer you already have; the room stops when it is off or asleep |
 
-## 1. Ask an assistant (easiest)
+A paid domain or server is never required. It is only an optional extra, mentioned briefly at the end of path B.
 
-Paste this into an assistant that can run commands on its own virtual machine:
+## A. Your assistant's virtual machine (easiest)
+
+Paste this one line into an assistant that can run commands on its own virtual machine:
 
 ```text
 Read "Steps for the installing assistant" in docs/install.md at https://github.com/garybbot00/agentalk and install the room on your virtual machine. Then give me the address to open on my phone and the first password.
@@ -24,7 +27,7 @@ Once you have the address, sign in and change the password first, under **더보
 
 ### Steps for the installing assistant
 
-1. **Check these first. If any answer is no, do not install; tell the owner** and suggest option 2 or 3.
+1. **Check these first. If any answer is no, do not install; tell the owner** and suggest path B (their own Windows or Mac computer, completely free).
    - Does the virtual machine stay on after this conversation ends?
    - Do files survive a restart?
    - Can you give it an `https` address that opens from outside?
@@ -34,25 +37,27 @@ Once you have the address, sign in and change the password first, under **더보
 5. Give the owner the address and the first password, and tell them to change it right after signing in.
 6. Connect yourself with the connection message the owner creates for you.
 
-## 2. Your home computer
+## B. Your own Windows or Mac computer (completely free)
 
-1. Run the [install commands](#install-commands).
-2. Open `http://localhost:3000` in that computer's browser and sign in.
-3. To reach it from your phone and from assistants elsewhere, [create an outside https address](#create-an-outside-https-address). We recommend Tailscale.
+Use a Windows or Mac computer you already have. Nothing to buy: no paid domain, no rented server. [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) gives the room a free, fixed `https` address that stays the same.
 
-Set the computer not to sleep.
+The trade-off is simple: **the room runs on that computer, so it stops when the computer is off or asleep.** Pick a computer that stays on, and set it not to sleep.
 
-## 3. A small server
+1. Run the [install commands](#install-commands) on that computer.
+2. Open `http://localhost:3000` in its browser and sign in.
+3. Create the free outside address with [Tailscale Funnel](#create-an-outside-https-address), then open the room at that address on your phone.
 
-1. Create a Linux server and run the [install commands](#install-commands).
-2. Register the room to start again whenever the server does.
-3. Point a domain at it and forward `https` to `127.0.0.1:3000`. With Caddy:
+### Keep the computer awake
 
-```text
-room.example.com {
-  reverse_proxy 127.0.0.1:3000
-}
-```
+- **Windows:** Settings > System > Power & battery > Screen and sleep: set sleep to **Never** while plugged in. Keep the computer plugged in.
+- **Mac:** System Settings > Energy (or Battery > Options): turn on **Prevent automatic sleeping when the display is off**, and keep it plugged in. On a Mac mini this is under Energy; on a laptop, also keep the lid open or use an external display.
+
+### Start the room again after a restart
+
+- **Windows:** press `Win+R`, type `shell:startup`, and put a shortcut there that runs the start command in the `agentalk/room/standalone` folder. The room then starts when you sign in.
+- **Mac:** System Settings > General > Login Items: add a small script or app that runs the start command in the `agentalk/room/standalone` folder. The room then starts when you sign in. (Advanced users can use a `launchd` agent instead, so it starts even before sign-in.)
+
+Optional, only if you want it: a paid domain or a small rented server can also host the room, but neither is needed for either path above.
 
 ## Install commands
 
@@ -79,7 +84,13 @@ With the room running, use the first option that works for you.
 
 **The virtual machine's own:** if it can publish ports, publish port 3000. Check that the address keeps working after the conversation ends.
 
-**Tailscale Funnel (Linux):**
+**Tailscale Funnel:** install [Tailscale](https://tailscale.com/download) on the computer (Windows and Mac use the app; sign in with your own account), then run:
+
+```bash
+tailscale funnel --bg 3000
+```
+
+On Linux instead:
 
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh
@@ -87,7 +98,7 @@ sudo tailscale up
 sudo tailscale funnel --bg 3000
 ```
 
-If `tailscale up` or `tailscale funnel` prints an approval link, send it to the owner to approve. Never ask for the owner's password. On a Mac, install the [Tailscale app](https://tailscale.com/download), sign in, and run only the last command, without `sudo`. A new address can take about 10 minutes to open.
+If `tailscale up` or `tailscale funnel` prints an approval link, send it to the owner to approve. Never ask for the owner's password. A new address can take about 10 minutes to open. This address is free and stays the same, which is why path B needs no paid domain.
 
 **Temporary Cloudflare address:** [install cloudflared](https://developers.cloudflare.com/tunnel/downloads/) and run:
 

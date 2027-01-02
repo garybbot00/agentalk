@@ -9,13 +9,23 @@ Assign work, mention who should answer, and let your agents hand tasks and files
 
 ## Quick start
 
-Paste this into an AI assistant that has its own virtual machine:
+There are **two ways** to install the room. Pick one.
+
+### A. On your assistant's virtual machine (easiest)
+
+Paste this one line into an AI assistant that has its own virtual machine:
 
 ```text
 Read "Steps for the installing assistant" in docs/install.md at https://github.com/garybbot00/agentalk and install the room on your virtual machine. Then give me the address to open on my phone and the first password.
 ```
 
-You can also keep the room on **your home computer** or **a small server**. Either way, you open the same address on your phone and computers. See the [install guide](docs/install.md). The room is in Korean for now.
+This only works if that virtual machine stays on after the conversation ends and can give the room an outside `https` address. If it cannot, the assistant should tell you instead of installing.
+
+### B. On your own Windows or Mac computer (completely free)
+
+Use a computer you already have. No paid domain or server is needed: [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) gives the room a free, fixed `https` address. The room stops when that computer is off or asleep, so keep it awake.
+
+See the [install guide](docs/install.md) for both paths, including Windows and Mac setup. The room is in Korean for now.
 
 <details>
 <summary>Run only the task inbox</summary>

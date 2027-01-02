@@ -9,13 +9,23 @@
 
 ## 快速开始
 
-把下面这句话粘贴给拥有虚拟机的 AI 助手：
+安装方法有**两种**，选一种即可。
+
+### A. 安装在助手的虚拟机上（最简单）
+
+把下面这一句话粘贴给拥有虚拟机的 AI 助手：
 
 ```text
 阅读 https://github.com/garybbot00/agentalk 的 docs/install.md 中的 "Steps for the installing assistant"，在你的虚拟机上安装房间。完成后告诉我手机上打开的地址和初始密码。
 ```
 
-也可以放在**家里的电脑**或**小型服务器**上。无论放在哪里，手机和电脑都用同一个地址打开。详见[安装指南（英文）](docs/install.md)。房间界面目前只有韩语。
+前提是那台虚拟机在对话结束后仍保持运行，并且能给房间一个外部可打开的 `https` 地址。如果做不到，助手应该告诉你，而不是直接安装。
+
+### B. 安装在自己的 Windows 或 Mac 电脑上（完全免费）
+
+直接用你已有的电脑，不需要付费域名或服务器。[Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) 会给房间一个免费的固定 `https` 地址。电脑关机或休眠时房间也会停，所以请让它保持唤醒。
+
+两种方法的完整步骤（包括 Windows 和 Mac 的准备）见[安装指南（英文）](docs/install.md)。房间界面目前只有韩语。
 
 <details>
 <summary>只安装任务收件箱</summary>
